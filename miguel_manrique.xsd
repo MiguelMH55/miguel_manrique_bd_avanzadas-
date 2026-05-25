@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+
+
+  <!-- ESQUEMA BASE -->
+  <xs:element name="HR" type="HRType"/>
+
+  <xs:complexType name="HRType">
+    <xs:sequence>
+      <xs:element name="REGIONS"      type="RegionsType"/>
+      <xs:element name="COUNTRIES"    type="CountriesType"/>
+      <xs:element name="LOCATIONS"    type="LocationsType"/>
+      <xs:element name="DEPARTMENTS"  type="DepartmentsType"/>
+      <xs:element name="JOBS"         type="JobsType"/>
+      <xs:element name="EMPLOYEES"    type="EmployeesType"/>
+      <xs:element name="JOB_HISTORY"  type="JobHistoryType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- REGION -->
+  <xs:complexType name="RegionsType">
+    <xs:sequence>
+      <xs:element name="REGION" type="RegionType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RegionType">
+    <xs:sequence>
+      <xs:element name="REGION_ID"   type="xs:positiveInteger"/>
+      <xs:element name="REGION_NAME" type="RegionNameType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="RegionNameType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="25"/>
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- PAISES -->
+  <xs:complexType name="CountriesType">
+    <xs:sequence>
+      <xs:element name="COUNTRY" type="CountryType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CountryType">
+    <xs:sequence>
+      <xs:element name="COUNTRY_ID"   type="CountryIdType"/>
+      <xs:element name="COUNTRY_NAME" type="CountryNameType"/>
+      <xs:element name="REGION_ID"    type="xs:positiveInteger"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="CountryIdType">
+    <xs:restriction base="xs:string">
+      <xs:length value="2"/>
+      <xs:pattern value="[A-Z]{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CountryNameType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="40"/>
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- UBI -->
+  <xs:complexType name="LocationsType">
+    <xs:sequence>
+      <xs:element name="LOCATION" type="LocationType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="LocationType">
+    <xs:sequence>
+      <xs:element name="LOCATION_ID"    type="LocationIdType"/>
+      <xs:element name="STREET_ADDRESS" type="StreetAddressType" minOccurs="0"/>
+      <xs:element name="POSTAL_CODE"    type="PostalCodeType"    minOccurs="0"/>
+      <xs:element name="CITY"           type="CityType"/>
+      <xs:element name="STATE_PROVINCE" type="StateProvinceType" minOccurs="0"/>
+      <xs:element name="COUNTRY_ID"     type="CountryIdType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="LocationIdType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="1000"/>
+      <xs:maxInclusive value="9999"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StreetAddressType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="40"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PostalCodeType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="12"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CityType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="30"/>
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StateProvinceType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="25"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- AREAS/DEP -->
+  <xs:complexType name="DepartmentsType">
+    <xs:sequence>
+      <xs:element name="DEPARTMENT" type="DepartmentType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="DepartmentType">
+    <xs:sequence>
+      <xs:element name="DEPARTMENT_ID"   type="DepartmentIdType"/>
+      <xs:element name="DEPARTMENT_NAME" type="DepartmentNameType"/>
+      <xs:element name="MANAGER_ID"      type="EmployeeIdType" minOccurs="0"/>
+      <xs:element name="LOCATION_ID"     type="LocationIdType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="DepartmentIdType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="10"/>
+      <xs:maxInclusive value="999"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DepartmentNameType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="30"/>
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- TRABAJOS -->
+  <xs:complexType name="JobsType">
+    <xs:sequence>
+      <xs:element name="JOB" type="JobType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="JobType">
+    <xs:sequence>
+      <xs:element name="JOB_ID"     type="JobIdType"/>
+      <xs:element name="JOB_TITLE"  type="JobTitleType"/>
+      <xs:element name="MIN_SALARY" type="SalaryType" minOccurs="0"/>
+      <xs:element name="MAX_SALARY" type="SalaryType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="JobIdType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="10"/>
+      <xs:minLength value="1"/>
+      <xs:pattern value="[A-Z_]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="JobTitleType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="35"/>
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SalaryType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="1000"/>
+      <xs:maxInclusive value="40000"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!--EMPLEADOS -->
+  <xs:complexType name="EmployeesType">
+    <xs:sequence>
+      <xs:element name="EMPLOYEE" type="EmployeeType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="EmployeeType">
+    <xs:sequence>
+      <xs:element name="EMPLOYEE_ID"    type="EmployeeIdType"/>
+      <xs:element name="FIRST_NAME"     type="FirstNameType"  minOccurs="0"/>
+      <xs:element name="LAST_NAME"      type="LastNameType"/>
+      <xs:element name="EMAIL"          type="EmailType"/>
+      <xs:element name="PHONE_NUMBER"   type="PhoneType"      minOccurs="0"/>
+      <xs:element name="HIRE_DATE"      type="xs:date"/>
+      <xs:element name="JOB_ID"         type="JobIdType"/>
+      <xs:element name="SALARY"         type="SalaryType"     minOccurs="0"/>
+      <xs:element name="COMMISSION_PCT" type="CommissionType" minOccurs="0"/>
+      <xs:element name="MANAGER_ID"     type="EmployeeIdType" minOccurs="0"/>
+      <xs:element name="DEPARTMENT_ID"  type="DepartmentIdType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="EmployeeIdType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="100"/>
+      <xs:maxInclusive value="9999"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FirstNameType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="20"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LastNameType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="25"/>
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EmailType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="25"/>
+      <xs:minLength value="1"/>
+      <xs:pattern value="[A-Z0-9_]+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PhoneType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="20"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CommissionType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0.0"/>
+      <xs:maxInclusive value="0.9"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- HIS TRABAJO -->
+  <xs:complexType name="JobHistoryType">
+    <xs:sequence>
+      <xs:element name="JOB_RECORD" type="JobRecordType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="JobRecordType">
+    <xs:sequence>
+      <xs:element name="EMPLOYEE_ID"   type="EmployeeIdType"/>
+      <xs:element name="START_DATE"    type="xs:date"/>
+      <xs:element name="END_DATE"      type="xs:date"/>
+      <xs:element name="JOB_ID"        type="JobIdType"/>
+      <xs:element name="DEPARTMENT_ID" type="DepartmentIdType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
